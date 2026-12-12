@@ -9,4 +9,10 @@
 
 Repositori ini hanya memuat rilis dan situs. Kode sumber tidak dipublikasikan.
 
-Hak cipta M. Aji Husein Al Habib, S.Pd. Semua hak dilindungi.
+## Lisensi
+
+Hadirin gratis dipakai dan boleh dibagikan dalam bentuk aslinya (APK resmi atau tautan resminya). Dilarang memodifikasi, membongkar, menjual, atau menerbitkannya di toko aplikasi. Tanpa jaminan. Teks lengkap ada di [LICENSE](LICENSE) dan di [halaman Lisensi](https://bhinneka45.github.io/hadirin/lisensi.html).
+
+Huruf Plus Jakarta Sans berlisensi SIL OFL 1.1 (lihat `LISENSI-FONT-PlusJakartaSans.txt`).
+
+Hak cipta M. Aji Husein Al Habib, S.Pd.
