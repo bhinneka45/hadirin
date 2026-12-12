@@ -3,7 +3,7 @@
 <h1>Hadirin</h1>
 <p><strong>Absensi, nilai dan catatan kelas.</strong></p>
 <p>Aplikasi Android gratis untuk guru: catat kehadiran, lihat rekap, dan ekspor ke Excel atau Word. Lengkap dan tanpa iklan. Data tersimpan di HP Anda sendiri.</p>
-<a class="btn" href="https://github.com/bhinneka45/hadirin/releases/latest">Unduh APK</a><a class="btn alt" href="changelog.html">Apa yang baru</a>
+<a class="btn unduh-apk" href="https://github.com/bhinneka45/hadirin/releases/latest">Unduh APK</a><a class="btn alt" href="changelog.html">Apa yang baru</a>
 </section>
 <h2>Fungsi aplikasi</h2>
 <div class="grid">
@@ -24,7 +24,7 @@
 </div>
 <h2>Cara memasang</h2>
 <ol>
-<li>Buka halaman <a href="https://github.com/bhinneka45/hadirin/releases/latest">rilis terbaru</a> lewat HP Android, lalu unduh berkas <code>.apk</code>.</li>
+<li>Dari HP Android, ketuk <a class="unduh-apk" href="https://github.com/bhinneka45/hadirin/releases/latest">Unduh APK</a>. Berkas <code>.apk</code> versi stabil terbaru langsung terunduh.</li>
 <li>Buka berkas yang diunduh. Jika diminta, izinkan pemasangan dari sumber ini.</li>
 <li>Setelah terpasang, pembaruan berikutnya cukup lewat Setelan, bagian <strong>Pembaruan Aplikasi</strong>: tekan <strong>Periksa pembaruan</strong>.</li>
 </ol>
@@ -41,4 +41,25 @@
 <p>Tidak. Aplikasi gratis dan tidak untuk diperjualbelikan.</p>
 <h2>Informasi lain</h2>
 <ul><li><a href="changelog.html">Catatan perubahan setiap versi</a></li><li><a href="privacy.html">Kebijakan Privasi</a></li><li><a href="terms.html">Ketentuan Layanan</a></li></ul>
-</main><footer>Hadirin, dikembangkan oleh M. Aji Husein Al Habib, S.Pd. Kontak: husein26q@gmail.com. <a href="https://github.com/bhinneka45/hadirin/releases">Unduhan</a></footer></body></html>
+</main><footer>Hadirin, dikembangkan oleh M. Aji Husein Al Habib, S.Pd. Kontak: husein26q@gmail.com. <a href="https://github.com/bhinneka45/hadirin/releases">Unduhan</a></footer><script>
+// Tombol Unduh APK diarahkan langsung ke berkas APK pada rilis stabil terbaru.
+// Bila gagal, tombol tetap menuju halaman rilis terbaru.
+(function () {
+  var tautan = document.querySelectorAll('a.unduh-apk');
+  if (!tautan.length || !window.fetch) return;
+  fetch('https://api.github.com/repos/bhinneka45/hadirin/releases/tags/stabil-terbaru', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.assets) return;
+      var apk = j.assets.filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+      if (!apk) return;
+      var m = /v([0-9][0-9.]*)/.exec(j.name || '');
+      tautan.forEach(function (a) {
+        a.href = apk.browser_download_url;
+        if (a.classList.contains('btn')) a.textContent = 'Unduh APK' + (m ? ' v' + m[1] : '');
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+</body></html>
